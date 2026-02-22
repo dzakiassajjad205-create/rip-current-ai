@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Deteksi Rip Current</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 30px; line-height: 1.6;}
+        .container { max-width: 800px; margin: auto; }
+        .danger-alert { color: white; background-color: #d9534f; padding: 15px; border-radius: 8px; margin-bottom: 20px;}
+        .safe-alert { color: white; background-color: #5cb85c; padding: 15px; border-radius: 8px; margin-bottom: 20px;}
+        .result-img { max-width: 100%; height: auto; border: 3px solid #333; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        hr { margin: 30px 0; border: 0; border-top: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Deteksi Rip Current dengan AI 🌊</h1>
+        <p>Unggah foto pantai untuk mendeteksi area berbahaya (Rip Current).</p>
+        
+        <form action="/" method="POST" enctype="multipart/form-data">
+            <input type="file" name="file" accept="image/*" required>
+            <button type="submit" style="padding: 5px 15px; cursor: pointer;">Deteksi Gambar</button>
+        </form>
+
+        <hr>
+
+        {% if result_image %}
+            <h2>Hasil Analisis:</h2>
+            
+            {% if is_danger %}
+                <div class="danger-alert">
+                    <strong>⚠️ PERINGATAN BAHAYA!</strong> <br>
+                    Sistem mendeteksi <b>{{ num_detected }}</b> area Rip Current (arus pecah) pada gambar ini. <br>
+                    <i>Jangan berenang di area yang ditandai kotak batas!</i>
+                </div>
+            {% else %}
+                <div class="safe-alert">
+                    <strong>✅ AMAN</strong> <br>
+                    Sistem tidak mendeteksi adanya Rip Current pada area ini. Tetap berhati-hati saat berenang.
+                </div>
+            {% endif %}
+
+            <img src="{{ result_image }}" alt="Hasil Deteksi" class="result-img">
+        {% endif %}
+    </div>
+</body>
+</html>
